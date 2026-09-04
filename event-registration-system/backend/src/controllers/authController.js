@@ -1,0 +1,555 @@
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
+const User = require("../models/User");
+const RefreshToken = require("../models/RefreshToken");
+
+const sendEmail = require("../utils/sendEmail");
+console.log("RefreshToken:", RefreshToken);
+console.log("RefreshToken.create:", typeof RefreshToken.create);
+console.log("Loaded RefreshToken:", RefreshToken);
+console.log("Type:", typeof RefreshToken);
+console.log("Create:", typeof RefreshToken?.create);
+// ===============================
+// Register User
+// ===============================
+const registerUser = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required",
+      });
+    }
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "User already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const verificationToken = crypto.randomBytes(32).toString("hex");
+    const verificationTokenExpires = new Date(Date.now() + 15 * 60 * 1000);
+
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      role: "user",
+      isVerified: false,
+      verificationToken,
+      verificationTokenExpires,
+    });
+
+    const verificationLink = `${process.env.CLIENT_URL}/verify-email/${verificationToken}`;
+
+    await sendEmail({
+      to: user.email,
+      subject: "Verify your EventHub account",
+      html: `
+        <h2>Welcome to EventHub!</h2>
+
+        <p>Hi ${user.name},</p>
+
+        <p>
+          Thank you for creating an EventHub account.
+          Please verify your email address by clicking the button below.
+        </p>
+
+        <a
+          href="${verificationLink}"
+          style="
+            display:inline-block;
+            padding:12px 20px;
+            background:#4f46e5;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+          "
+        >
+          Verify Email
+        </a>
+
+        <p>This link expires in 15 minutes.</p>
+
+        <p>
+          Regards,<br>
+          EventHub Team
+        </p>
+      `,
+    });
+
+    res.status(201).json({
+      message:
+        "Registration successful. Please check your email to verify your account.",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Registration failed",
+      error: error.message,
+    });
+  }
+};
+
+// ===============================
+// Register Organizer
+// ===============================
+const registerOrganizer = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required",
+      });
+    }
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "User already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const verificationToken = crypto.randomBytes(32).toString("hex");
+    const verificationTokenExpires = new Date(Date.now() + 15 * 60 * 1000);
+
+    const organizer = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+      role: "organizer",
+      isVerified: false,
+      verificationToken,
+      verificationTokenExpires,
+    });
+
+    const verificationLink = `${process.env.CLIENT_URL}/verify-email/${verificationToken}`;
+
+    await sendEmail({
+      to: organizer.email,
+      subject: "Verify your EventHub organizer account",
+      html: `
+        <h2>Welcome to EventHub!</h2>
+
+        <p>Hi ${organizer.name},</p>
+
+        <p>
+          Your EventHub organizer account has been created.
+          Please verify your email address before logging in.
+        </p>
+
+        <a
+          href="${verificationLink}"
+          style="
+            display:inline-block;
+            padding:12px 20px;
+            background:#4f46e5;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+          "
+        >
+          Verify Email
+        </a>
+
+        <p>This link expires in 15 minutes.</p>
+
+        <p>
+          Regards,<br>
+          EventHub Team
+        </p>
+      `,
+    });
+
+    res.status(201).json({
+      message:
+        "Organizer registration successful. Please check your email to verify your account.",
+      user: {
+        id: organizer._id,
+        name: organizer.name,
+        email: organizer.email,
+        role: organizer.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Organizer registration failed",
+      error: error.message,
+    });
+  }
+};
+
+// ===============================
+// Verify Email
+// ===============================
+const verifyEmail = async (req, res) => {
+  try {
+    const { token } = req.params;
+
+    const user = await User.findOne({
+      verificationToken: token,
+      verificationTokenExpires: {
+        $gt: new Date(),
+      },
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        message: "Invalid or expired verification link",
+      });
+    }
+
+    user.isVerified = true;
+    user.verificationToken = undefined;
+    user.verificationTokenExpires = undefined;
+
+    await user.save();
+
+    res.status(200).json({
+      message: "Email verified successfully. You can now login.",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Email verification failed",
+      error: error.message,
+    });
+  }
+};
+
+// ===============================
+// Login User
+// ===============================
+const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required",
+      });
+    }
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    if (!user.isVerified) {
+      return res.status(403).json({
+        message: "Please verify your email before logging in.",
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user._id,
+        role: user.role,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "15m",
+      },
+    );
+    const refreshToken = crypto.randomBytes(64).toString("hex");
+
+    await RefreshToken.create({
+      user: user._id,
+      token: refreshToken,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+    });
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 15 * 60 * 1000,
+    });
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+    res.status(200).json({
+      message: "Login successful",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Login failed",
+      error: error.message,
+    });
+  }
+};
+
+// ===============================
+// Forgot Password
+// ===============================
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({
+        message: "Email is required",
+      });
+    }
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({
+        message: "No account found with this email",
+      });
+    }
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+
+    const resetTokenExpires = new Date(Date.now() + 15 * 60 * 1000);
+
+    user.resetPasswordToken = resetToken;
+    user.resetPasswordTokenExpires = resetTokenExpires;
+
+    await user.save();
+
+    const resetLink = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+
+    await sendEmail({
+      to: user.email,
+      subject: "Reset your EventHub password",
+      html: `
+        <h2>Password Reset Request</h2>
+
+        <p>Hi ${user.name},</p>
+
+        <p>
+          We received a request to reset your EventHub password.
+        </p>
+
+        <p>
+          Click the button below to create a new password.
+        </p>
+
+        <a
+          href="${resetLink}"
+          style="
+            display:inline-block;
+            padding:12px 20px;
+            background:#4f46e5;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+          "
+        >
+          Reset Password
+        </a>
+
+        <p>
+          This link expires in 15 minutes.
+        </p>
+
+        <p>
+          If you did not request a password reset, you can ignore this email.
+        </p>
+
+        <p>
+          Regards,<br>
+          EventHub Team
+        </p>
+      `,
+    });
+
+    res.status(200).json({
+      message: "Password reset link sent to your email",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to send password reset email",
+      error: error.message,
+    });
+  }
+};
+// ===============================
+// Reset Password
+// ===============================
+const resetPassword = async (req, res) => {
+  try {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    if (!password) {
+      return res.status(400).json({
+        message: "New password is required",
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({
+        message: "Password must be at least 6 characters",
+      });
+    }
+
+    const user = await User.findOne({
+      resetPasswordToken: token,
+      resetPasswordTokenExpires: {
+        $gt: new Date(),
+      },
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        message: "Invalid or expired password reset link",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    user.password = hashedPassword;
+    user.resetPasswordToken = undefined;
+    user.resetPasswordTokenExpires = undefined;
+
+    await user.save();
+
+    res.status(200).json({
+      message: "Password reset successfully. You can now login.",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to reset password",
+      error: error.message,
+    });
+  }
+};
+// ===============================
+// Refresh Access Token
+// ===============================
+const refreshAccessToken = async (req, res) => {
+  try {
+    const { refreshToken } = req.cookies;
+
+    if (!refreshToken) {
+      return res.status(401).json({
+        message: "Refresh token missing",
+      });
+    }
+
+    const storedToken = await RefreshToken.findOne({
+      token: refreshToken,
+      expiresAt: {
+        $gt: new Date(),
+      },
+    }).populate("user");
+
+    if (!storedToken) {
+      return res.status(401).json({
+        message: "Invalid or expired refresh token",
+      });
+    }
+
+    const newAccessToken = jwt.sign(
+      {
+        userId: storedToken.user._id,
+        role: storedToken.user.role,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "15m",
+      },
+    );
+
+    res.cookie("token", newAccessToken, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 15 * 60 * 1000,
+    });
+
+    res.status(200).json({
+      message: "Access token refreshed successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to refresh access token",
+      error: error.message,
+    });
+  }
+};
+// ===============================
+// Logout
+// ===============================
+const logoutUser = async (req, res) => {
+  try {
+    const { refreshToken } = req.cookies;
+
+    // Delete refresh token from database
+    if (refreshToken) {
+      await RefreshToken.findOneAndDelete({
+        token: refreshToken,
+      });
+    }
+
+    // Clear access token cookie
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    // Clear refresh token cookie
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    res.status(200).json({
+      message: "Logout successful",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Logout failed",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = {
+  registerUser,
+  registerOrganizer,
+  verifyEmail,
+  loginUser,
+  forgotPassword,
+  resetPassword,
+  refreshAccessToken,
+  logoutUser,
+};
