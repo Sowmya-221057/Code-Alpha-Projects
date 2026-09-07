@@ -1,0 +1,244 @@
+.admin-tables-page {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 60px 0;
+}
+
+.admin-tables-label {
+  display: inline-block;
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-tables-title {
+  color: var(--charcoal);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.admin-tables-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* Messages */
+
+.admin-tables-success,
+.admin-tables-error {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: none;
+}
+
+.admin-tables-success {
+  background: #e4f2e7;
+  color: #28743c;
+}
+
+.admin-tables-error {
+  background: #f8dddd;
+  color: #8b2525;
+}
+
+/* Cards */
+
+.admin-tables-card {
+  background: var(--cream-light);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-tables-card-body {
+  padding: 30px;
+}
+
+.admin-tables-section-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-tables-section-title i {
+  color: var(--burgundy);
+}
+
+/* Form */
+
+.admin-tables-label-text {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-tables-input,
+.admin-tables-select {
+  border: 1px solid #ddd3c5;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #fffdf8;
+}
+
+.admin-tables-input:focus,
+.admin-tables-select:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.2rem rgba(116, 31, 43, 0.12);
+}
+
+/* Buttons */
+
+.admin-tables-primary-btn {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.admin-tables-primary-btn:hover {
+  background: var(--burgundy-dark);
+  color: white;
+}
+
+.admin-tables-cancel-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #cfc4b7;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.admin-tables-cancel-btn:hover {
+  background: #eee8df;
+  color: var(--charcoal);
+}
+
+/* Table */
+
+.admin-tables-table {
+  margin-bottom: 0;
+}
+
+.admin-tables-table thead th {
+  color: var(--charcoal);
+  background: #f1eadc;
+  border-bottom: 1px solid #ddd3c5;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-tables-table tbody td {
+  color: var(--charcoal);
+  border-color: #e5ddd2;
+  vertical-align: middle;
+}
+
+.admin-tables-table tbody tr:hover {
+  background: #fffaf1;
+}
+
+.admin-table-number {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-table-capacity {
+  color: var(--muted);
+}
+
+.admin-table-capacity i {
+  color: var(--burgundy);
+}
+
+/* Status */
+
+.admin-table-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-table-status-available {
+  background: #e4f2e7;
+  color: #28743c;
+}
+
+.admin-table-status-reserved {
+  background: #f8e8c8;
+  color: #956b16;
+}
+
+.admin-table-status-occupied {
+  background: #f8dddd;
+  color: #9b2c2c;
+}
+
+/* Actions */
+
+.admin-table-edit-btn {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.admin-table-edit-btn:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+.admin-table-delete-btn {
+  background: transparent;
+  color: #9b2c2c;
+  border: 1px solid #d99a9a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.admin-table-delete-btn:hover {
+  background: #f8dddd;
+}
+
+/* Loading / Empty */
+
+.admin-tables-spinner {
+  color: var(--burgundy);
+}
+
+.admin-tables-muted {
+  color: var(--muted);
+}
+
+.admin-tables-empty {
+  background: #f1eadc;
+  color: var(--muted);
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .admin-tables-page {
+    padding: 40px 0;
+  }
+
+  .admin-tables-title {
+    font-size: 32px;
+  }
+
+  .admin-tables-card-body {
+    padding: 22px;
+  }
+}

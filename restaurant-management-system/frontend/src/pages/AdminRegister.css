@@ -1,0 +1,120 @@
+.admin-register-page {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 60px 0;
+  display: flex;
+  align-items: center;
+}
+
+.admin-register-card {
+  background: var(--cream-light);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-register-card-body {
+  padding: 40px;
+}
+
+.admin-register-icon {
+  color: var(--burgundy);
+  font-size: 48px;
+}
+
+.admin-register-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-register-subtitle {
+  color: var(--muted);
+}
+
+.admin-register-label {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-register-input {
+  border: 1px solid #ddd3c5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fffdf8;
+}
+
+.admin-register-input:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.2rem rgba(116, 31, 43, 0.12);
+}
+
+.admin-register-btn {
+  width: 100%;
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.admin-register-btn:hover:not(:disabled) {
+  background: var(--burgundy-dark);
+  color: white;
+}
+
+.admin-register-btn:disabled {
+  opacity: 0.65;
+}
+
+.admin-register-success {
+  background: #e4f2e7;
+  color: #28743c;
+  border: none;
+  border-radius: 10px;
+}
+
+.admin-register-error {
+  background: #f8dddd;
+  color: #8b2525;
+  border: none;
+  border-radius: 10px;
+}
+
+.admin-register-text {
+  color: var(--muted);
+}
+
+.admin-register-link {
+  color: var(--burgundy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.admin-register-link:hover {
+  color: var(--burgundy-dark);
+}
+
+.admin-register-divider {
+  border-top: 1px solid #e5ddd2;
+  margin: 24px 0;
+}
+
+.admin-register-key-note {
+  background: #f1eadc;
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 576px) {
+  .admin-register-page {
+    padding: 35px 15px;
+  }
+
+  .admin-register-card-body {
+    padding: 28px 22px;
+  }
+}

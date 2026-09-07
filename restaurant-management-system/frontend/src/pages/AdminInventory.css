@@ -1,0 +1,235 @@
+.admin-inventory-page {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 60px 0;
+}
+
+.admin-inventory-label {
+  display: inline-block;
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-inventory-title {
+  color: var(--charcoal);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.admin-inventory-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* Cards */
+
+.admin-inventory-card {
+  background: var(--cream-light);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-inventory-card-body {
+  padding: 30px;
+}
+
+.admin-inventory-section-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-inventory-section-title i {
+  color: var(--burgundy);
+}
+
+/* Form */
+
+.admin-inventory-label-text {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-inventory-input {
+  border: 1px solid #ddd3c5;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #fffdf8;
+}
+
+.admin-inventory-input:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.2rem rgba(116, 31, 43, 0.12);
+}
+
+/* Buttons */
+
+.admin-inventory-primary-btn {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.admin-inventory-primary-btn:hover {
+  background: var(--burgundy-dark);
+  color: white;
+}
+
+/* Table */
+
+.admin-inventory-table {
+  margin-bottom: 0;
+}
+
+.admin-inventory-table thead th {
+  color: var(--charcoal);
+  background: #f1eadc;
+  border-bottom: 1px solid #ddd3c5;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-inventory-table tbody td {
+  color: var(--charcoal);
+  border-color: #e5ddd2;
+  vertical-align: middle;
+}
+
+.admin-inventory-table tbody tr:hover {
+  background: #fffaf1;
+}
+
+.admin-inventory-item-name {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-inventory-quantity {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-inventory-unit {
+  color: var(--muted);
+}
+
+.admin-inventory-minimum {
+  color: var(--muted);
+}
+
+/* Status */
+
+.admin-inventory-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-inventory-low {
+  background: #f8dddd;
+  color: #9b2c2c;
+}
+
+.admin-inventory-stock {
+  background: #e4f2e7;
+  color: #28743c;
+}
+
+/* Edit */
+
+.admin-inventory-edit-input {
+  border: 1px solid #ddd3c5;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: #fffdf8;
+  width: 110px;
+}
+
+.admin-inventory-edit-input:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.15rem rgba(116, 31, 43, 0.12);
+  outline: none;
+}
+
+.admin-inventory-save-btn {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-inventory-save-btn:hover {
+  background: var(--burgundy-dark);
+}
+
+.admin-inventory-cancel-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #cfc4b7;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-inventory-cancel-btn:hover {
+  background: #eee8df;
+  color: var(--charcoal);
+}
+
+.admin-inventory-edit-btn {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-inventory-edit-btn:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+/* Empty state */
+
+.admin-inventory-empty {
+  background: #f1eadc;
+  color: var(--muted);
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .admin-inventory-page {
+    padding: 40px 0;
+  }
+
+  .admin-inventory-title {
+    font-size: 32px;
+  }
+
+  .admin-inventory-card-body {
+    padding: 22px;
+  }
+
+  .admin-inventory-edit-input {
+    width: 90px;
+  }
+}

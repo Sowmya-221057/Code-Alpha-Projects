@@ -1,0 +1,211 @@
+/* =========================
+   FOODHUB HOME PAGE
+========================= */
+
+:root {
+  --cream: #f8f3e9;
+  --cream-light: #fffdf8;
+  --burgundy: #741f2b;
+  --burgundy-dark: #53151e;
+  --gold: #c69a3a;
+  --charcoal: #292522;
+  --muted: #756f69;
+}
+
+/* Hero */
+
+.home-hero {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #f0dfb7;
+  color: var(--burgundy-dark);
+  padding: 9px 16px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.home-title {
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.home-title span {
+  color: var(--burgundy);
+}
+
+.home-description {
+  max-width: 600px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Hero Buttons */
+
+.home-primary-btn {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-weight: 600;
+}
+
+.home-primary-btn:hover {
+  background: var(--burgundy-dark);
+  border-color: var(--burgundy-dark);
+  color: white;
+}
+
+.home-outline-btn {
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-weight: 600;
+}
+
+.home-outline-btn:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+/* Hero Food Visual */
+
+.food-visual {
+  position: relative;
+  display: inline-block;
+}
+
+.food-circle {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  box-shadow: 0 20px 45px rgba(83, 21, 30, 0.2);
+}
+
+.food-decoration {
+  position: absolute;
+  color: var(--gold);
+  font-size: 2rem;
+}
+
+.food-decoration-one {
+  top: 10px;
+  right: -20px;
+}
+
+.food-decoration-two {
+  bottom: 20px;
+  left: -25px;
+}
+
+.home-visual-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.home-visual-text {
+  color: var(--muted);
+}
+
+/* Features */
+
+.home-features {
+  background: var(--cream-light);
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  color: var(--charcoal);
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.section-description {
+  color: var(--muted);
+}
+
+/* Feature Cards */
+
+.feature-card {
+  background: white;
+  border-radius: 18px;
+  padding: 35px 28px;
+  border: 1px solid #eee6d8;
+  box-shadow: 0 8px 25px rgba(60, 40, 25, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(60, 40, 25, 0.11);
+}
+
+.feature-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 15px;
+  background: #f4e6c5;
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 22px;
+}
+
+.feature-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.feature-text {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.7rem;
+  }
+
+  .food-circle {
+    width: 220px;
+    height: 220px;
+    font-size: 6rem;
+  }
+
+  .home-primary-btn,
+  .home-outline-btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

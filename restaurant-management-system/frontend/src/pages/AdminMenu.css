@@ -1,0 +1,276 @@
+.admin-menu-page {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 60px 0;
+}
+
+.admin-menu-label {
+  display: inline-block;
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-menu-title {
+  color: var(--charcoal);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.admin-menu-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* Messages */
+
+.admin-menu-success,
+.admin-menu-error {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: none;
+}
+
+.admin-menu-success {
+  background: #e4f2e7;
+  color: #28743c;
+}
+
+.admin-menu-error {
+  background: #f8dddd;
+  color: #8b2525;
+}
+
+/* Cards */
+
+.admin-menu-card {
+  background: var(--cream-light);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-menu-card-body {
+  padding: 30px;
+}
+
+.admin-menu-section-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-menu-section-title i {
+  color: var(--burgundy);
+}
+
+/* Form */
+
+.admin-menu-label-text {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-menu-input {
+  border: 1px solid #ddd3c5;
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #fffdf8;
+}
+
+.admin-menu-input:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.2rem rgba(116, 31, 43, 0.12);
+}
+
+.admin-menu-input-group .input-group-text {
+  background: #f1e4ce;
+  color: var(--burgundy);
+  border: 1px solid #ddd3c5;
+  font-weight: 600;
+}
+
+.admin-menu-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--burgundy);
+}
+
+.admin-menu-checkbox:checked {
+  background-color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.admin-menu-checkbox-label {
+  color: var(--charcoal);
+}
+
+/* Buttons */
+
+.admin-menu-primary-btn {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.admin-menu-primary-btn:hover {
+  background: var(--burgundy-dark);
+  color: white;
+}
+
+.admin-menu-cancel-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #cfc4b7;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.admin-menu-cancel-btn:hover {
+  background: #eee8df;
+  color: var(--charcoal);
+}
+
+/* Table */
+
+.admin-menu-table {
+  margin-bottom: 0;
+}
+
+.admin-menu-table thead th {
+  color: var(--charcoal);
+  background: #f1eadc;
+  border-bottom: 1px solid #ddd3c5;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-menu-table tbody td {
+  color: var(--charcoal);
+  border-color: #e5ddd2;
+  vertical-align: middle;
+}
+
+.admin-menu-table tbody tr:hover {
+  background: #fffaf1;
+}
+
+.admin-menu-item-name {
+  font-weight: 600;
+}
+
+.admin-menu-description {
+  display: block;
+  max-width: 280px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.admin-menu-category {
+  display: inline-block;
+  background: #eee3d0;
+  color: var(--burgundy);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-menu-available {
+  display: inline-block;
+  background: #e4f2e7;
+  color: #28743c;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-menu-unavailable {
+  display: inline-block;
+  background: #f8dddd;
+  color: #9b2c2c;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-menu-price {
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+/* Action buttons */
+
+.admin-menu-edit-btn {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.admin-menu-edit-btn:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+.admin-menu-delete-btn {
+  background: transparent;
+  color: #9b2c2c;
+  border: 1px solid #d99a9a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.admin-menu-delete-btn:hover {
+  background: #f8dddd;
+}
+
+/* Loading / Empty */
+
+.admin-menu-spinner {
+  color: var(--burgundy);
+}
+
+.admin-menu-muted {
+  color: var(--muted);
+}
+
+.admin-menu-empty {
+  background: #f1eadc;
+  color: var(--muted);
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .admin-menu-page {
+    padding: 40px 0;
+  }
+
+  .admin-menu-title {
+    font-size: 32px;
+  }
+
+  .admin-menu-card-body {
+    padding: 22px;
+  }
+
+  .admin-menu-description {
+    max-width: 180px;
+  }
+}

@@ -1,0 +1,189 @@
+.admin-orders-page {
+  min-height: 100vh;
+  background: var(--cream);
+  padding: 60px 0;
+}
+
+.admin-orders-label {
+  display: inline-block;
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-orders-title {
+  color: var(--charcoal);
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.admin-orders-subtitle {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* Main card */
+
+.admin-orders-card {
+  background: var(--cream-light);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.admin-orders-card-body {
+  padding: 30px;
+}
+
+.admin-orders-section-title {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-orders-section-title i {
+  color: var(--burgundy);
+}
+
+/* Table */
+
+.admin-orders-table {
+  margin-bottom: 0;
+}
+
+.admin-orders-table thead th {
+  color: var(--charcoal);
+  background: #f1eadc;
+  border-bottom: 1px solid #ddd3c5;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.admin-orders-table tbody td {
+  color: var(--charcoal);
+  border-color: #e5ddd2;
+  vertical-align: middle;
+}
+
+.admin-orders-table tbody tr:hover {
+  background: #fffaf1;
+}
+
+/* Customer */
+
+.admin-order-customer {
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.admin-order-email {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Items */
+
+.admin-order-items {
+  color: var(--charcoal);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.admin-order-item {
+  margin-bottom: 3px;
+}
+
+/* Total */
+
+.admin-order-total {
+  color: var(--burgundy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Status badges */
+
+.admin-order-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-order-status-pending {
+  background: #eee3d0;
+  color: #80631f;
+}
+
+.admin-order-status-preparing {
+  background: #f8e8c8;
+  color: #956b16;
+}
+
+.admin-order-status-completed {
+  background: #e4f2e7;
+  color: #28743c;
+}
+
+.admin-order-status-cancelled {
+  background: #f8dddd;
+  color: #9b2c2c;
+}
+
+/* Date */
+
+.admin-order-date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Select */
+
+.admin-order-select {
+  min-width: 130px;
+  border: 1px solid #ddd3c5;
+  border-radius: 9px;
+  background: #fffdf8;
+  color: var(--charcoal);
+  padding: 7px 10px;
+}
+
+.admin-order-select:focus {
+  border-color: var(--burgundy);
+  box-shadow: 0 0 0 0.15rem rgba(116, 31, 43, 0.12);
+}
+
+/* Empty state */
+
+.admin-orders-empty {
+  color: var(--muted);
+  padding: 25px;
+}
+
+.admin-orders-empty-icon {
+  color: var(--burgundy);
+  font-size: 45px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .admin-orders-page {
+    padding: 40px 0;
+  }
+
+  .admin-orders-title {
+    font-size: 32px;
+  }
+
+  .admin-orders-card-body {
+    padding: 22px;
+  }
+
+  .admin-order-select {
+    min-width: 115px;
+  }
+}
