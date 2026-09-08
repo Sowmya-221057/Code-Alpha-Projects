@@ -1,0 +1,112 @@
+.post-job-page {
+  min-height: calc(100vh - 70px);
+  padding: 60px 20px;
+  background: #f8fafc;
+}
+
+.post-job-card {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+}
+
+.post-job-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.post-job-header h1 {
+  margin: 8px 0;
+  color: #0f172a;
+  font-size: 32px;
+}
+
+.post-job-header p {
+  color: #64748b;
+}
+
+.post-job-card .form-group {
+  margin-bottom: 22px;
+}
+
+.post-job-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.post-job-card input,
+.post-job-card select,
+.post-job-card textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.post-job-card textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.post-job-card input:focus,
+.post-job-card select:focus,
+.post-job-card textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.post-job-card small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.post-job-button {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-job-button:hover {
+  background: #1d4ed8;
+}
+
+.post-job-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .post-job-card {
+    padding: 25px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

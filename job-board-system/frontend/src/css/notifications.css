@@ -1,0 +1,258 @@
+/* =========================
+   NOTIFICATIONS PAGE
+========================= */
+
+.notifications-page {
+  min-height: calc(100vh - 70px);
+
+  padding: 65px 20px 90px;
+
+  background: #f8fafc;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.notifications-header {
+  max-width: 850px;
+
+  margin: 0 auto 40px;
+
+  text-align: center;
+}
+
+.notifications-header .dashboard-label {
+  margin-bottom: 9px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.notifications-header h1 {
+  margin: 0 0 10px;
+
+  color: #0f172a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 36px;
+  letter-spacing: -0.7px;
+}
+
+.notifications-header p:last-child {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================
+   NOTIFICATION LIST
+========================= */
+
+.notifications-list {
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+/* =========================
+   NOTIFICATION CARD
+========================= */
+
+.notification-card {
+  padding: 20px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.notification-card:hover {
+  border-color: #bfdbfe;
+
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+
+  transform: translateY(-1px);
+}
+
+/* =========================
+   UNREAD
+========================= */
+
+.notification-unread {
+  border-left: 4px solid #2563eb;
+
+  background: #fafdff;
+}
+
+/* =========================
+   READ
+========================= */
+
+.notification-read {
+  opacity: 0.82;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.notification-main {
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 14px;
+}
+
+.notification-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #eff6ff;
+
+  font-size: 18px;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.notification-content {
+  min-width: 0;
+}
+
+.notification-content p {
+  margin: 2px 0 7px;
+
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.55;
+}
+
+.notification-read .notification-content p {
+  font-weight: 500;
+}
+
+.notification-content small {
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+/* =========================
+   READ BUTTON
+========================= */
+
+.read-button {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.read-button:hover {
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+}
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.notifications-message {
+  max-width: 700px;
+
+  margin: 0 auto;
+
+  padding: 50px 20px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 15px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .notifications-page {
+    padding: 45px 15px 70px;
+  }
+
+  .notifications-header h1 {
+    font-size: 29px;
+  }
+
+  .notification-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    padding: 18px;
+  }
+
+  .notification-main {
+    width: 100%;
+  }
+
+  .read-button {
+    width: 100%;
+  }
+}
